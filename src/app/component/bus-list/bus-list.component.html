@@ -1,0 +1,200 @@
+<div style="margin: 20px">
+
+  <div *ngIf="isLoading">
+    Loading....
+  </div>
+
+  <!-- Search Filters -->
+  <form
+    [formGroup]="filterForm"
+    style="margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap"
+  >
+
+    <mat-form-field appearance="outline">
+      <mat-label>Bus Number</mat-label>
+      <input matInput formControlName="busNumber" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Bus Name</mat-label>
+      <input matInput formControlName="busName" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Bus Type</mat-label>
+      <input matInput formControlName="busType" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Source City</mat-label>
+      <input matInput formControlName="sourceCity" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Destination City</mat-label>
+      <input matInput formControlName="destinationCity" />
+    </mat-form-field>
+
+    <button
+      mat-stroked-button
+      type="button"
+      (click)="clearFilters()">
+      Clear
+    </button>
+
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      (click)="openAddDialog()">
+      Add Bus
+    </button>
+
+  </form>
+
+  <!-- Table -->
+
+  <table
+    mat-table
+    [dataSource]="dataSource"
+    matSort
+    class="mat-elevation-z8"
+    style="width:100%">
+
+    <!-- Bus Number -->
+    <ng-container matColumnDef="busNumber">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Bus Number
+      </th>
+      <td mat-cell *matCellDef="let bus">
+        {{ bus.busNumber }}
+      </td>
+    </ng-container>
+
+    <!-- Bus Name -->
+    <ng-container matColumnDef="busName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Bus Name
+      </th>
+      <td mat-cell *matCellDef="let bus">
+        {{ bus.busName }}
+      </td>
+    </ng-container>
+
+    <!-- Bus Type -->
+    <ng-container matColumnDef="busType">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Bus Type
+      </th>
+      <td mat-cell *matCellDef="let bus">
+        {{ bus.busType }}
+      </td>
+    </ng-container>
+
+    <!-- Total Seats -->
+    <ng-container matColumnDef="totalSeats">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Total Seats
+      </th>
+      <td mat-cell *matCellDef="let bus">
+        {{ bus.totalSeats }}
+      </td>
+    </ng-container>
+
+    <!-- Source -->
+    <ng-container matColumnDef="sourceCity">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Source
+      </th>
+      <td mat-cell *matCellDef="let bus">
+        {{ bus.sourceCity }}
+      </td>
+    </ng-container>
+
+    <!-- Destination -->
+    <ng-container matColumnDef="destinationCity">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Destination
+      </th>
+      <td mat-cell *matCellDef="let bus">
+        {{ bus.destinationCity }}
+      </td>
+    </ng-container>
+
+    <!-- Departure Time -->
+    <ng-container matColumnDef="departureTime">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Departure Time
+      </th>
+      <td mat-cell *matCellDef="let bus">
+        {{ bus.departureTime }}
+      </td>
+    </ng-container>
+
+    <!-- Fare -->
+    <ng-container matColumnDef="fare">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Fare
+      </th>
+      <td mat-cell *matCellDef="let bus">
+        {{ bus.fare }}
+      </td>
+    </ng-container>
+
+    <!-- Status -->
+    <ng-container matColumnDef="isActive">
+      <th mat-header-cell *matHeaderCellDef>
+        Status
+      </th>
+      <td mat-cell *matCellDef="let bus">
+        {{ bus.isActive ? 'Active' : 'Inactive' }}
+      </td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>
+        Actions
+      </th>
+
+      <td mat-cell *matCellDef="let bus">
+
+        <button
+          mat-flat-button
+          color="primary"
+          (click)="openEditDialog(bus)">
+          Edit
+        </button>
+
+        <button
+    mat-flat-button
+    class="delete-btn"
+    (click)="delete(bus.busId, bus.busName)">
+    Delete
+</button>
+
+      </td>
+
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+    <tr
+      mat-row
+      *matRowDef="let row; columns: displayedColumns">
+    </tr>
+
+  </table>
+
+  <!-- Pagination -->
+
+  <mat-paginator
+    [length]="totalRecords"
+    [pageSize]="pageSize"
+    [pageIndex]="pageIndex"
+    [pageSizeOptions]="[5,10,25,50]"
+    showFirstLastButtons
+    (page)="onPageChange($event)">
+  </mat-paginator>
+
+</div>
